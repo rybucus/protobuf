@@ -261,8 +261,8 @@ if (MSVC)
     /wd4800 # 'type' : forcing value to bool 'true' or 'false' (performance warning)
     /wd4996 # The compiler encountered a deprecated declaration.
   )
-  # Allow big object
-  add_definitions(/bigobj)
+  # Allow big C++ objects without passing compiler flags to the resource compiler.
+  add_compile_options($<$<COMPILE_LANGUAGE:CXX>:/bigobj>)
   string(REPLACE "/" "\\" PROTOBUF_SOURCE_WIN32_PATH ${protobuf_SOURCE_DIR})
   string(REPLACE "/" "\\" PROTOBUF_BINARY_WIN32_PATH ${protobuf_BINARY_DIR})
   string(REPLACE "." ","  protobuf_RC_FILEVERSION "${protobuf_VERSION}")
